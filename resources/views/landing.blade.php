@@ -586,7 +586,7 @@
             <div class="col-lg-6 mt-5 mt-lg-0">
                 <div class="hero-image-container">
                     <div class="hero-bg-shape"></div>
-                    <img src="{{ asset('storage/chickenkatsu.jpeg') }}" 
+                    <img src="{{ asset('storage/asset/chickenkatsu.png') }}" 
                          class="hero-food-img" 
                          alt="Chicken Katsu"
                          style="width: 100%; height: 500px; object-fit: cover; border-radius: 20px;">
@@ -629,7 +629,7 @@
             <div class="col-lg-6 order-lg-1 mt-5 mt-lg-0">
                 <div class="about-image-container">
                     <div class="about-bg-red"></div>
-                    <img src="{{ asset('storage/escoklat.jpeg') }}" 
+                    <img src="{{ asset('storage/asset/escoklat.png') }}" 
                          class="about-food-img" 
                          alt="Es Coklat"
                          style="width: 100%; height: 450px; object-fit: cover;">
@@ -675,10 +675,10 @@
                 @forelse($menus as $index => $menu)
                     @php
                         $outOfStock = $menu->stock < 1;
-                        $imagePath = $menu->image_path ? asset('storage/' . $menu->image_path) : asset('storage/chickenkatsu.jpeg');
+                        $imagePath = $menu->image_path ? asset('storage/' . $menu->image_path) : asset('storage/asset/chickenkatsu.png');
                     @endphp
                     <div class="menu-card {{ $outOfStock ? 'out-of-stock' : '' }}" data-category="{{ strtolower($menu->category) }}" data-stock="{{ $menu->stock }}">
-                        <img src="{{ $imagePath }}" alt="{{ $menu->name }}" onerror="this.src='{{ asset('storage/chickenkatsu.jpeg') }}'">
+                        <img src="{{ $imagePath }}" alt="{{ $menu->name }}" onerror="this.src='{{ asset('storage/asset/chickenkatsu.png') }}'">
                         <h3>{{ $menu->name }}</h3>
                         <div class="menu-price">Rp{{ number_format($menu->price, 0, ',', '.') }}</div>
                         @if($outOfStock)
@@ -689,19 +689,19 @@
                     </div>
                 @empty
                     <div class="menu-card" data-category="makanan">
-                        <img src="{{ asset('storage/chickenkatsu.jpeg') }}" alt="Chicken Katsu">
+                        <img src="{{ asset('storage/asset/chickenkatsu.png') }}" alt="Chicken Katsu">
                         <h3>Chicken Katsu</h3>
                         <div class="menu-price">Rp25.000</div>
                         <div class="menu-items">Stok: 20</div>
                     </div>
                     <div class="menu-card" data-category="makanan">
-                        <img src="{{ asset('storage/chickenkatsu.jpeg') }}" alt="Chicken Katsu Deluxe">
+                        <img src="{{ asset('storage/asset/chickenkatsu.png') }}" alt="Chicken Katsu Deluxe">
                         <h3>Chicken Katsu Deluxe</h3>
                         <div class="menu-price">Rp30.000</div>
                         <div class="menu-items">Stok: 15</div>
                     </div>
                     <div class="menu-card" data-category="minuman">
-                        <img src="{{ asset('storage/escoklat.jpeg') }}" alt="Choco Drink">
+                        <img src="{{ asset('storage/asset/escoklat.png') }}" alt="Choco Drink">
                         <h3>Choco Drink</h3>
                         <div class="menu-price">Rp15.000</div>
                         <div class="menu-items">Stok: 30</div>
@@ -746,7 +746,7 @@
             <div class="col-lg-6 mt-5 mt-lg-0">
                 <div class="special-image-container">
                     <div class="special-bg-red"></div>
-                    <img src="{{ asset('storage/makanandanminuman.png') }}" 
+                    <img src="{{ asset('storage/asset/chickenkatsu.png') }}" 
                          class="special-food-img" 
                          alt="Katsu Choco Combo"
                          style="width: 100%; height: 550px; object-fit: cover; border-radius: 20px;">

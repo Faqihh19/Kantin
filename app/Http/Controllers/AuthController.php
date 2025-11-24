@@ -46,7 +46,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/')->with('success', 'Anda sudah logout.');
+        return redirect('/');
     }
 
     protected function redirectByRole(?string $role)

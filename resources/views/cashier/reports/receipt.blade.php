@@ -54,6 +54,14 @@
             display: block;
         }
 
+        .footer-brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid #8B4444;
+            object-fit: cover;
+        }
+
         .brand-name {
             font-family: 'Playfair Display', serif;
             font-size: 28px;
@@ -342,7 +350,7 @@
         <!-- Header -->
         <div class="header">
             <div class="logo-container">
-                <img src="{{ asset('storage/makanandanminuman.png') }}" alt="Logo" class="logo">
+                <img src="{{ asset('storage/asset/logo.png') }}" alt="logo" class="footer-brand-logo">
             </div>
             <h1 class="brand-name">Katsuki Choco</h1>
             <p class="brand-tagline">Japanese Chicken Katsu & Choco Drink</p>

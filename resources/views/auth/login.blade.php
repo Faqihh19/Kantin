@@ -523,12 +523,6 @@
                         jangan bagikan ke pihak lain.
                     </p>
 
-                    <ul class="features-list">
-                        <li>Kelola menu dan stok real-time</li>
-                        <li>Monitor pesanan pelanggan</li>
-                        <li>Laporan penjualan lengkap</li>
-                    </ul>
-
                     <a href="{{ route('landing') }}" class="cta-ghost" aria-label="Kunjungi landing page">
                         ← Kembali ke Beranda
                     </a>
@@ -539,7 +533,6 @@
             <div class="login-side-right">
                 <div class="form-header">
                     <h4>Selamat Datang!</h4>
-                    <div class="form-sub">Masukkan kredensial yang telah diberikan oleh pemilik untuk melanjutkan.</div>
                 </div>
 
                 <form method="POST" action="{{ route('login.attempt') }}" novalidate>
@@ -568,15 +561,6 @@
                         <button type="submit" class="btn-login-primary">Login ke Dashboard</button>
                     </div>
 
-                    <div class="or-sep" aria-hidden="true">
-                        <hr><span>atau</span>
-                        <hr>
-                    </div>
-
-                    <div class="help-block">
-                        <div>Butuh bantuan atau akses?</div>
-                        <a href="mailto:support@katsukichoco.com">Hubungi Support</a>
-                    </div>
                 </form>
             </div>
         </div>

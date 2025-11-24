@@ -13,6 +13,7 @@ class ActivityLogController extends Controller
         $search = $request->query('search');
 
         $logs = ActivityLog::query()
+            ->whereIn('actor_role', ['admin', 'cashier'])
             ->when($search, function ($query) use ($search) {
                 $query->where(function ($nested) use ($search) {
                     $nested->where('action', 'like', "%{$search}%")

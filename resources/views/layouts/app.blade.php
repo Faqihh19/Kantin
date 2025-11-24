@@ -7,7 +7,9 @@
     <title>{{ $title ?? 'Katsuki Choco' }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap"
+        rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -76,7 +78,7 @@
             position: relative;
             white-space: nowrap;
         }
-        
+
         .navbar-nav {
             flex-direction: row !important;
             align-items: center;
@@ -170,9 +172,9 @@
         }
 
         .alert-success {
-            background: #E8F5E9 !important;
-            color: #2E7D32 !important;
-            border-left: 5px solid #4CAF50 !important;
+            background: #FFE9E6 !important;
+            color: #8B4444 !important;
+            border-left: 5px solid #8B4444 !important;
         }
 
         .alert-danger {
@@ -409,8 +411,7 @@
     <nav class="navbar navbar-expand-lg bg-white shadow-sm">
         <div class="container">
             <a class="navbar-brand" href="{{ route('landing') }}#beranda">
-                <img src="https://images.unsplash.com/photo-1606728035253-49e8a23146de?auto=format&fit=crop&w=100&q=80" 
-                     alt="Logo" class="navbar-brand-logo">
+                <img src="{{ asset('storage/asset/logo.png') }}" alt="logo" class="footer-brand-logo">
                 Katsuki Choco
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -492,18 +493,17 @@
             <div class="row">
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="footer-brand">
-                        <img src="https://images.unsplash.com/photo-1606728035253-49e8a23146de?auto=format&fit=crop&w=100&q=80" 
-                             alt="Logo" class="footer-brand-logo">
+                        <img src="{{ asset('storage/asset/logo.png') }}" alt="logo" class="footer-brand-logo">
                         Katsuki Choco
                     </div>
                     <p class="footer-description">
-                        Menyajikan Chicken Katsu premium dan Choco Drink yang lezat dengan bahan pilihan berkualitas tinggi. Nikmati cita rasa Jepang autentik di setiap gigitan!
+                        Menyajikan Chicken Katsu premium dan Choco Drink yang lezat dengan bahan pilihan berkualitas
+                        tinggi. Nikmati cita rasa Jepang autentik di setiap gigitan!
                     </p>
                     <div class="footer-social">
-                        <a href="#"><i class="bi bi-facebook"></i></a>
-                        <a href="#"><i class="bi bi-instagram"></i></a>
-                        <a href="#"><i class="bi bi-twitter"></i></a>
-                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/katsukichoco_?igsh=aTc1M3ZmYnhvcmox"><i
+                                class="bi bi-instagram"></i></a>
+                        <a href="https://wa.me/081211778590"><i class="bi bi-whatsapp"></i></a>
                     </div>
                 </div>
 
@@ -521,9 +521,7 @@
                     <h3 class="footer-title">Our Menu</h3>
                     <ul class="footer-links">
                         <li><a href="{{ route('order') }}">Chicken Katsu</a></li>
-                        <li><a href="{{ route('order') }}">Katsu Deluxe</a></li>
                         <li><a href="{{ route('order') }}">Choco Drink</a></li>
-                        <li><a href="{{ route('order') }}">Special Combo</a></li>
                     </ul>
                 </div>
 
@@ -531,11 +529,11 @@
                     <h3 class="footer-title">Contact Us</h3>
                     <div class="footer-contact">
                         <i class="bi bi-geo-alt-fill"></i>
-                        <span>Jakarta, Indonesia</span>
+                        <span>Kantin SMKN 64 Jakarta</span>
                     </div>
                     <div class="footer-contact">
                         <i class="bi bi-telephone-fill"></i>
-                        <span>+62 812-3456-7890</span>
+                        <span>+62 812-1177-8590</span>
                     </div>
                     <div class="footer-contact">
                         <i class="bi bi-envelope-fill"></i>
@@ -543,23 +541,16 @@
                     </div>
                     <div class="footer-contact">
                         <i class="bi bi-clock-fill"></i>
-                        <span>08:00 - 20:00 WIB</span>
+                        <span>09:00 - 15:00 WIB</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="footer-bottom">
-            <div class="container">
-                <p class="footer-copyright">
-                    © 2024 Katsuki Choco. All Rights Reserved. Made with ❤️ in Indonesia
-                </p>
-            </div>
-        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <!-- Smooth Scroll -->
     <script>
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -575,7 +566,7 @@
             });
         });
     </script>
-    
+
     @stack('scripts')
 </body>
 

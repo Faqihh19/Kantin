@@ -699,7 +699,7 @@
 
         document.querySelectorAll('.add-to-cart').forEach(btn => {
             btn.addEventListener('click', () => {
-                const availableStock = parseInt(btn.dataset.stock, 10);
+                const availableStock = parseInt(btn.dataset.stock ?? '0', 10);
                 if (availableStock < 1) {
                     return;
                 }
@@ -721,6 +721,9 @@
                         quantity: 1
                     });
                 }
+
+                btn.dataset.stock = availableStock - 1;
+                updateStockDisplay(btn);
                 renderCart();
                 
                 // Scroll to cart
@@ -743,6 +746,36 @@
             if (confirm('Hapus item ini dari keranjang?')) {
                 cart.splice(index, 1);
                 renderCart();
+            }
+        }
+
+        function updateStockDisplay(btn) {
+            const cardBody = btn.closest('.card-body');
+            const stockInfo = cardBody ? cardBody.querySelector('.stock-info') : null;
+            const remaining = parseInt(btn.dataset.stock ?? '0', 10) || 0;
+
+            if (stockInfo) {
+                if (remaining <= 0) {
+                    stockInfo.textContent = 'Stok habis';
+                    stockInfo.classList.remove('text-secondary');
+                    stockInfo.classList.add('text-danger');
+                } else {
+                    stockInfo.textContent = `Stok: ${remaining}`;
+                    stockInfo.classList.remove('text-danger');
+                    stockInfo.classList.add('text-secondary');
+                }
+            }
+
+            if (remaining <= 0) {
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-outline-secondary', 'disabled');
+                btn.disabled = true;
+                btn.textContent = 'Tidak tersedia';
+            } else {
+                btn.classList.add('btn-primary');
+                btn.classList.remove('btn-outline-secondary', 'disabled');
+                btn.disabled = false;
+                btn.textContent = '+ Tambah';
             }
         }
 

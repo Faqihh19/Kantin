@@ -65,10 +65,10 @@
         }
 
         .sidebar-brand-logo {
-            width: 45px;
-            height: 45px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            border: 3px solid white;
+            border: 2px solid white;
             object-fit: cover;
         }
 
@@ -572,8 +572,7 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
             <h2>
-                <img src="{{ asset('storage/makanandanminuman.png') }}"
-                    alt="Logo" class="sidebar-brand-logo">
+                <img src="{{ asset('storage/asset/logo.png') }}" alt="logo" class="sidebar-brand-logo">
                 Katsuki Choco
             </h2>
             <p>Kasir Dashboard</p>
@@ -632,10 +631,8 @@
                     <i class="bi bi-arrow-left"></i>
                     Kembali
                 </a>
-                <a href="{{ route('cashier.reports.print', ['from' => $from->format('Y-m-d'), 'to' => $to->format('Y-m-d')]) }}" 
-                   target="_blank" 
-                   rel="noreferrer" 
-                   class="btn-topbar btn-topbar-success">
+                <a href="{{ route('cashier.reports.print', ['from' => $from->format('Y-m-d'), 'to' => $to->format('Y-m-d')]) }}"
+                    target="_blank" rel="noreferrer" class="btn-topbar btn-topbar-success">
                     <i class="bi bi-printer"></i>
                     Print PDF
                 </a>
@@ -735,7 +732,9 @@
                                         {{ strtoupper($order->payment_method) }}
                                     </span>
                                 </td>
-                                <td><strong style="color: #8B4444;">Rp{{ number_format($order->total_amount, 0, ',', '.') }}</strong></td>
+                                <td><strong
+                                        style="color: #8B4444;">Rp{{ number_format($order->total_amount, 0, ',', '.') }}</strong>
+                                </td>
                                 <td>{{ $order->cashier?->name ?? '-' }}</td>
                                 <td>
                                     <span class="badge {{ $order->payment_status === 'paid' ? 'success' : 'warning' }}">
@@ -744,9 +743,8 @@
                                 </td>
                                 <td>
                                     @if($order->payment_status === 'paid')
-                                        <a href="{{ route('cashier.reports.receipt', $order) }}" 
-                                           target="_blank" 
-                                           class="btn btn-sm btn-outline-primary">
+                                        <a href="{{ route('cashier.reports.receipt', $order) }}" target="_blank"
+                                            class="btn btn-sm btn-outline-primary">
                                             <i class="bi bi-receipt"></i>
                                             Cetak Struk
                                         </a>
@@ -776,11 +774,11 @@
         const sidebarToggle = document.getElementById('sidebarToggle');
         const sidebar = document.getElementById('sidebar');
 
-        sidebarToggle.addEventListener('click', function() {
+        sidebarToggle.addEventListener('click', function () {
             sidebar.classList.toggle('active');
         });
 
-        document.addEventListener('click', function(event) {
+        document.addEventListener('click', function (event) {
             if (window.innerWidth <= 992) {
                 if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
                     sidebar.classList.remove('active');

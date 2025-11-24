@@ -359,7 +359,7 @@
         <div class="header">
             <div class="header-top">
                 <div class="brand">
-                    <img src="{{ asset('storage/makanandanminuman.png') }}" alt="Logo" class="brand-logo">
+                    <img src="{{ asset('storage/asset/logo.png') }}" alt="logo" class="footer-brand-logo">
                     <div class="brand-info">
                         <h1>Katsuki Choco</h1>
                         <p>Japanese Chicken Katsu & Choco Drink</p>

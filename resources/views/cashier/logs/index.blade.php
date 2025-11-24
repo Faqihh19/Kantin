@@ -65,10 +65,10 @@
         }
 
         .sidebar-brand-logo {
-            width: 45px;
-            height: 45px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            border: 3px solid white;
+            border: 2px solid white;
             object-fit: cover;
         }
 
@@ -409,8 +409,7 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
             <h2>
-                <img src="{{ asset('storage/makanandanminuman.png') }}"
-                    alt="Logo" class="sidebar-brand-logo">
+                <img src="{{ asset('storage/asset/logo.png') }}" alt="logo" class="sidebar-brand-logo">
                 Katsuki Choco
             </h2>
             <p>Kasir Dashboard</p>
@@ -509,14 +508,21 @@
                                             <td><strong>{{ $log->action }}</strong></td>
                                             <td class="text-muted">{{ $log->description }}</td>
                                             <td>
-                                                @php $role = strtolower($log->actor_role ?? 'customer'); @endphp
-                                                @if ($role === 'admin')
-                                                    <span class="badge text-bg-success">Admin</span>
-                                                @elseif($role === 'kasir')
-                                                    <span class="badge text-bg-secondary">Kasir</span>
-                                                @else
-                                                    <span class="badge"
-                                                        style="background: rgba(107,114,128,0.08); color:#6B7280;">Customer</span>
+                                            @php
+                                                $role = strtolower($log->actor_role ?? '');
+                                                $customerActions = ['order_created', 'order_paid'];
+                                                $isCustomerAction = in_array($log->action, $customerActions, true);
+                                            @endphp
+                                            @if ($isCustomerAction)
+                                                <span class="badge"
+                                                    style="background: rgba(107,114,128,0.08); color:#6B7280;">Customer</span>
+                                            @elseif ($role === 'admin')
+                                                <span class="badge text-bg-success">Admin</span>
+                                            @elseif($role === 'cashier')
+                                                <span class="badge text-bg-secondary">Kasir</span>
+                                            @else
+                                                <span class="badge"
+                                                    style="background: rgba(139, 68, 68, 0.15); color:#8B4444;">Sistem</span>
                                                 @endif
                                             </td>
                                         </tr>

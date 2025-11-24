@@ -62,10 +62,10 @@
         }
 
         .sidebar-brand-logo {
-            width: 45px;
-            height: 45px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            border: 3px solid white;
+            border: 2px solid white;
             object-fit: cover;
         }
 
@@ -378,8 +378,7 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
             <h2>
-                <img src="{{ asset('storage/makanandanminuman.png') }}" 
-                     alt="Logo" class="sidebar-brand-logo">
+                <img src="{{ asset('storage/asset/logo.png') }}" alt="logo" class="sidebar-brand-logo">
                 Katsuki Choco
             </h2>
             <p>Kasir Dashboard</p>
