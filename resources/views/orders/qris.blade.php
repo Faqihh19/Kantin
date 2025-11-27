@@ -613,8 +613,8 @@
                         <div class="qris-container {{ $order->payment_status === 'paid' ? 'qris-paid' : '' }}">
                             <div class="qris-box">
                                 <div class="qris-img-container">
-                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data={{ urlencode($order->code) }}" 
-                                         alt="QRIS" 
+                                    <img src="{{ asset('storage/asset/qris.jpeg') }}"
+                                         alt="QRIS"
                                          class="qris-img"
                                          id="qrisImage">
                                 </div>
